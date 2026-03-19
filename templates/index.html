@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rutas BFS - Vuelos</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; line-height: 1.5; }
+      form { margin-bottom: 20px; }
+      input, button { font-size: 1rem; padding: 8px; width: 100%; margin-top: 6px; }
+      .msg { padding: 10px 14px; border-radius: 5px; margin-top: 14px; }
+      .error { border: 1px solid #d93025; color: #d93025; }
+      .success { border: 1px solid #188038; color: #188038; }
+      pre { background: #f7f7f7; padding: 10px; border-left: 4px solid #0078d4; }
+    </style>
+  </head>
+  <body>
+    <h1>Ruta más corta con BFS para Vuelos</h1>
+    <p>Ingresa la <strong>ciudad inicial</strong> y la <strong>ciudad de destino</strong>.</p>
+
+    <form method="post" action="/">
+      <label for="estado_inicial">Ciudad inicial</label>
+      <input id="estado_inicial" name="estado_inicial" value="{{ estado_inicial }}" required>
+
+      <label for="solucion">Ciudad de destino</label>
+      <input id="solucion" name="solucion" value="{{ solucion }}" required>
+
+      <button type="submit">Buscar ruta</button>
+    </form>
+
+    {% if error %}
+      <div class="msg error">{{ error }}</div>
+    {% endif %}
+
+    {% if resultado %}
+      <div class="msg success">Ruta encontrada</div>
+      <pre>{{ resultado }}</pre>
+    {% endif %}
+
+    <h2>Ciudades disponibles</h2>
+    <p>{{ conexiones.keys()|list }}</p>
+  </body>
+</html>
